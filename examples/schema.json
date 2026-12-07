@@ -1,0 +1,31 @@
+{
+    "fields": {
+        "API_KEY": {
+            "required": true,
+            "secret": true,
+            "type": "string"
+        },
+        "APP_ENV": {
+            "required": true,
+            "type": "enum",
+            "values": [
+                "dev",
+                "test",
+                "prod"
+            ]
+        },
+        "DATABASE_URL": {
+            "required": false,
+            "type": "url"
+        },
+        "EXTRA_FLAG": {
+            "deprecated": true,
+            "type": "bool"
+        },
+        "PORT": {
+            "default": "8080",
+            "required": true,
+            "type": "port"
+        }
+    }
+}
