@@ -1,0 +1,84 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "ddiinngg6-star/dotenv-sentinel"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+pub fn cli_usage() -> String
+
+pub fn compare(String, String) -> Array[Diagnostic]
+
+pub fn generate_example(String) -> String
+
+pub fn has_errors(Array[Diagnostic]) -> Bool
+
+pub fn parse(String) -> ParseResult
+
+pub fn parse_schema(String) -> SchemaResult
+
+pub fn render(Array[Diagnostic], String) -> String
+
+pub fn render_json(Array[Diagnostic]) -> String
+
+pub fn render_markdown(Array[Diagnostic]) -> String
+
+pub fn render_text(Array[Diagnostic]) -> String
+
+pub fn run_cli(Array[String], String, String) -> CliResult
+
+pub fn validate(String, String) -> Array[Diagnostic]
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct CliResult {
+  exit_code : Int32
+  output : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Diagnostic {
+  severity : String
+  code : String
+  key : String
+  line : Int32
+  message : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Entry {
+  key : String
+  value : String
+  line : Int32
+  quoted : Bool
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct ParseResult {
+  entries : Array[Entry]
+  diagnostics : Array[Diagnostic]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SchemaField {
+  key : String
+  required : Bool
+  type_name : String
+  default_value : String?
+  secret : Bool
+  deprecated : Bool
+  enum_values : Array[String]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct SchemaResult {
+  fields : Array[SchemaField]
+  diagnostics : Array[Diagnostic]
+}
+
+// Type aliases
+
+// Traits
